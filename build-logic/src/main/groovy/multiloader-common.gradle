@@ -1,0 +1,125 @@
+plugins {
+    id "java-library"
+    id "maven-publish"
+}
+
+base {
+    archivesName = "${mod_id}"
+}
+
+repositories {
+    mavenCentral()
+    mavenLocal()
+
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
+}
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(java_version)
+    withSourcesJar()
+    withJavadocJar()
+}
+
+// Jar Name Format
+tasks.named("jar", Jar) {
+    // `<mod_id> - <version> + <minecraft_version> - <platform>.jar`; utilitary-1.2.0+26.1-fabric.jar
+    archiveFileName.set("${mod_id}-${version}+${minecraft_version}-${project.name}.jar")
+}
+
+tasks.named("sourcesJar", Jar) {
+    enabled = true
+    archiveFileName.set("${mod_id}-${version}+${minecraft_version}-${project.name}-sources.jar")
+}
+
+tasks.named("javadocJar", Jar) {
+    enabled = false
+    archiveFileName.set("${mod_id}-${version}+${minecraft_version}-${project.name}-javadoc.jar")
+}
+
+publishing {
+    publications {
+        // This Maven publication format is `<groupId> : <artifactId> - <platform> : <version> + <minecraft_version>`
+        // For example: com.fraynn:utilitary:1.2.0+26.1-fabric
+        register("mavenJava", MavenPublication) {
+            artifactId = "${mod_id}"
+            version = "${version}+${minecraft_version}-${project.name}"
+        }
+    }
+
+    repositories {
+        maven {
+            url System.getenv("local_maven_url")
+        }
+    }
+}
+
+tasks.withType(Jar).configureEach {
+    from(rootProject.layout.projectDirectory.file("LICENSE")) {
+        rename { "${it}_${rootProject.providers.gradleProperty("mod_name").get()}" }
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+                "Specification-Title"   : mod_name,
+                "Specification-Vendor"  : mod_author,
+                "Specification-Version" : project.jar.archiveVersion,
+                "Implementation-Title"  : project.name,
+                "Implementation-Version": project.jar.archiveVersion,
+                "Implementation-Vendor" : mod_author,
+                "Built-On-Minecraft"    : minecraft_version
+        ])
+    }
+}
+
+processResources {
+    var expandProps = [
+            "version"                         : version,
+            "group"                           : project.group,
+            "minecraft_version_range_fabric"  : minecraft_version_range_fabric,
+            "minecraft_version_range_neoforge": minecraft_version_range_neoforge,
+
+            "mod_name"                        : mod_name,
+            "mod_author"                      : mod_author,
+            "mod_id"                          : mod_id,
+            "license"                         : license,
+            "credits"                         : credits,
+            "description"                     : project.description,
+
+            "neoforge_version"                : neoforge_version,
+            "neoforge_loader_version_range"   : neoforge_loader_version_range,
+            "fabric_version"                  : fabric_version,
+            "fabric_loader_version"           : fabric_loader_version,
+
+            "java_version"                    : java_version,
+
+            "utilitary_version"               : utilitary_version,
+            "utilitary_file_version"          : utilitary_file_version,
+    ]
+
+    var jsonExpandProps = expandProps.collectEntries {
+        key, value -> [(key): value instanceof String ? value.replace("\n", "\\\\n") : value]
+    }
+
+    filesMatching(["META-INF/mods.toml", "META-INF/neoforge.mods.toml"]) {
+        expand expandProps
+    }
+
+    filesMatching(["pack.mcmeta", "fabric.mod.json", "*.mixins.json"]) {
+        expand jsonExpandProps
+    }
+
+    inputs.properties(expandProps)
+}

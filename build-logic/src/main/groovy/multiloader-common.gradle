@@ -11,17 +11,9 @@ repositories {
     mavenCentral()
     mavenLocal()
 
-    exclusiveContent {
-        forRepository {
-            maven {
-                name = "Modrinth"
-                url = "https://api.modrinth.com/maven"
-            }
-        }
-
-        filter {
-            includeGroup "maven.modrinth"
-        }
+    maven {
+        name = "JitPack"
+        url = uri('https://jitpack.io')
     }
 }
 
@@ -49,24 +41,26 @@ tasks.named("javadocJar", Jar) {
 
 publishing {
     publications {
-        // This Maven publication format is `<groupId> : <artifactId> - <platform> : <version> + <minecraft_version>`
-        // For example: com.fraynn:utilitary:1.2.0+26.1-fabric
         register("mavenJava", MavenPublication) {
-            artifactId = "${mod_id}"
-            version = "${version}+${minecraft_version}-${project.name}"
+            from components.java
+
+            groupId = "${project.group}.${mod_id}"
+            artifactId = project.name
+            version = "${project.version}-${minecraft_version}"
         }
     }
 
     repositories {
-        maven {
-            url System.getenv("local_maven_url")
-        }
+        mavenLocal()
     }
 }
 
+def modName = providers.gradleProperty("mod_name").get()
+def licenseFile = rootProject.file("LICENSE")
+
 tasks.withType(Jar).configureEach {
-    from(rootProject.layout.projectDirectory.file("LICENSE")) {
-        rename { "${it}_${rootProject.providers.gradleProperty("mod_name").get()}" }
+    from(licenseFile) {
+        rename("LICENSE", "LICENSE_${modName}")
     }
 }
 
@@ -106,7 +100,6 @@ processResources {
             "java_version"                    : java_version,
 
             "utilitary_version"               : utilitary_version,
-            "utilitary_file_version"          : utilitary_file_version,
     ]
 
     var jsonExpandProps = expandProps.collectEntries {

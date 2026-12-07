@@ -16,7 +16,7 @@ dependencies {
     compileOnly "net.fabricmc:sponge-mixin:0.17.4+mixin.0.8.7"
     compileOnly annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.5")
 
-    compileOnly "maven.modrinth:utilitary:${utilitary_file_version}-common"
+    compileOnly "com.github.ProstStuff.Utilitary:common:${utilitary_version}"
     // Uncomment this if you want to use Json5 objects. Also uncomment Neoforge and Fabric implementation code
     // compileOnly "de.marhali:json5-java:${json5_version}"
 }

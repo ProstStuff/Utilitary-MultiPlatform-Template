@@ -1,7 +1,11 @@
 package com.example.examplemod;
 
+import com.fraynn.utilitary.platform.ModInfo;
+import com.fraynn.utilitary.platform.helper.RegistryHelper;
+import com.fraynn.utilitary.platform.services.IPlatformHelper;
 import com.fraynn.utilitary.util.SimpleIdentifier;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,5 +23,8 @@ public class ExampleMod {
     }
 
     public static void init() {
+        // Example Common Registration
+        ModInfo modInfo = IPlatformHelper.INSTANCE.getModInfo(ID);
+        RegistryHelper.registerItem(of("testificate"), Item::new, (prop) -> prop.durability(1));
     }
 }

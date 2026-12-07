@@ -4,7 +4,7 @@ plugins {
 }
 
 dependencies {
-    implementation "maven.modrinth:utilitary:${utilitary_file_version}-neoforge"
+    implementation "com.github.ProstStuff.Utilitary:neoforge:${utilitary_version}"
     // Uncomment this if you want to use Json5 objects. Also check Common and Fabric gradle
     // implementation "de.marhali:json5-java:${json5_version}"
 }

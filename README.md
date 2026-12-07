@@ -23,8 +23,7 @@ If you want to use this template without Utilitary, remove these lines that are 
 `gradle.properties`
 
 ```properties
-utilitary_version=1.2.0-beta
-utilitary_file_version=1.2.0+26.1
+utilitary_version=1.3.0-26.1
 json5_version=3.0.0
 ```
 
@@ -33,15 +32,14 @@ json5_version=3.0.0
 ```groovy
 var expandProps = [
         ...,
-        "utilitary_version" : utilitary_version,
-        "utilitary_file_version" : utilitary_file_version,
+        "utilitary_version" : utilitary_version
 ]
 ```
 
 `common/build.gradle`, `fabric/build.gradle`, and `neoforge/build.gradle`
 
 ```groovy
-implementation/compileOnly "maven.modrinth:utilitary:${utilitary_file_version}-*"
+implementation/compileOnly "com.github.ProstStuff.utilitary:<platform>:${utilitary_version}"
 implementation/compileOnly "de.marhali:json5-java:${json5_version}"
 ```
 

@@ -1,6 +1,6 @@
-# Utilitary Multi Loader Template
+# Utilitary Multi-Platform Template
 
-A multi-loader template with [Utilitary](https://github.com/ProstStuff/Utilitary) library, based
+A multi-platform template with [Utilitary](https://github.com/ProstStuff/Utilitary) library, based
 on [jaredlll08 MultiLoader-Template](https://github.com/jaredlll08/MultiLoader-Template).
 
 This template uses Fabric Loom Minecraft rather than NeoForm Minecraft.<br/>
@@ -10,7 +10,7 @@ Data-generation also run on Fabric instead of NeoForge.
 
 ## Getting Started
 
-See [MultiLoader-Template Getting Started](https://github.com/jaredlll08/MultiLoader-Template#getting-started) to get started.
+See [MultiLoader-Template Getting Started](https://github.com/jaredlll08/MultiLoader-Template#getting-started).
 
 Reopen the project if Fabric runs (Fabric Client, Fabric Server, Fabric Data) is not generated.
 
@@ -66,4 +66,4 @@ ordering = "AFTER"
 side = "BOTH"
 ```
 
-Resync (or refresh) Gradle if you've removed them.
+Resync Gradle to apply the changes.

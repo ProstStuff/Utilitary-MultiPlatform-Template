@@ -15,6 +15,12 @@ repositories {
         name = "JitPack"
         url = uri('https://jitpack.io')
     }
+
+    repositories {
+        maven {
+            url = "https://maven.fabricmc.net/"
+        }
+    }
 }
 
 java {
